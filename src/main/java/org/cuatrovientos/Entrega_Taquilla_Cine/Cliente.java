@@ -1,10 +1,6 @@
 package org.cuatrovientos.Entrega_Taquilla_Cine;
 
-public class Cliente implements Runnable {
+public class Cliente {
 
-	@Override
-	public void run() {
-		
-	}
 
 }
