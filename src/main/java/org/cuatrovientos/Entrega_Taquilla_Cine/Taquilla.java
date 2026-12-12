@@ -23,6 +23,9 @@ public class Taquilla implements Runnable {
 	    } catch (InterruptedException e) {
 	        Thread.currentThread().interrupt();
 	    }
+		if (!cerrarTaquilla) {
+			return;
+		}
 		Cliente miCliente =	colaCine.venderEntrada();
 		if (miCliente != null) {
 			try {
@@ -33,6 +36,10 @@ public class Taquilla implements Runnable {
 				e.printStackTrace();
 			}
 		}
+	}
+	
+	public void cerrarTaquilla() {
+		cerrarTaquilla = true;
 	}
 	
 	@Override

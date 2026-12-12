@@ -28,6 +28,21 @@ public class Cine {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 
+		abrirTaquillas();
+		
+		while (System.currentTimeMillis() < Configuracion.TIEMPO_APERTURA_PREVIO) {
+			if (clientesViendoPelicula.size() >= Configuracion.NUM_ASIENTOS) {
+				for (Taquilla taquilla : misTaquillas.keySet()) {
+				    taquilla.cerrarTaquilla();
+				}
+			}
+			try {
+				Thread.sleep(100);           
+		    } catch (InterruptedException e) {
+		        Thread.currentThread().interrupt();
+		    }
+		}
+		colaCine.cerrarCola();
 	}
 
 }
