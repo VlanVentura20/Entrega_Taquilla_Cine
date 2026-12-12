@@ -17,12 +17,16 @@ public class Cine {
 	
 	public static void abrirTaquillas() {
 		
+		Thread hiloCola = new Thread(colaCine);
+		hiloCola.start();
+		
 		for (int i = 0; i < Configuracion.NUM_TAQUILLAS; i++) {
 			Taquilla taquilla = new Taquilla(colaCine, semaforoClienteViendoPelicula);
 			Thread hilo = new Thread(taquilla);
 			misTaquillas.put(taquilla, hilo);
 			hilo.start();
 		}
+		
 	}
 	
 	public static void main(String[] args) {
@@ -30,17 +34,26 @@ public class Cine {
 
 		abrirTaquillas();
 		
-		while (System.currentTimeMillis() < Configuracion.TIEMPO_APERTURA_PREVIO) {
+		boolean taquillasCerradas = false;
+		
+		while (System.currentTimeMillis() - Configuracion.INICIO_PROGRAMA < Configuracion.TIEMPO_APERTURA_PREVIO) {
 			if (clientesViendoPelicula.size() >= Configuracion.NUM_ASIENTOS) {
 				for (Taquilla taquilla : misTaquillas.keySet()) {
 				    taquilla.cerrarTaquilla();
 				}
+				taquillasCerradas = true;
+				break;
 			}
 			try {
 				Thread.sleep(100);           
 		    } catch (InterruptedException e) {
 		        Thread.currentThread().interrupt();
 		    }
+		}
+		if (!taquillasCerradas) {
+			for (Taquilla taquilla : misTaquillas.keySet()) {
+			    taquilla.cerrarTaquilla();
+			}
 		}
 		colaCine.cerrarCola();
 		

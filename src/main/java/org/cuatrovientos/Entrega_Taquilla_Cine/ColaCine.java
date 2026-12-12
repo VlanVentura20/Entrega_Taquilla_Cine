@@ -45,6 +45,9 @@ public class ColaCine implements Runnable {
 	
 	public Cliente venderEntrada() {
 		Cliente miCliente = null;
+		if (colaClientes.isEmpty()) {
+			return null;
+		}
 		try {
 			semaforoColaCine.acquire();
 			miCliente = colaClientes.get(0);
