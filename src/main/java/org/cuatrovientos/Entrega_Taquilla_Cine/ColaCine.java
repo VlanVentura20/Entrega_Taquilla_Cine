@@ -56,6 +56,10 @@ public class ColaCine implements Runnable {
 		
 		return miCliente;
 	}
+	
+	public int size() {
+		return colaClientes.size();
+	}
 
 	@Override
 	public void run() {

@@ -43,6 +43,11 @@ public class Cine {
 		    }
 		}
 		colaCine.cerrarCola();
+		
+		System.out.println("Clientes que SI han vista la pelicula: " + clientesViendoPelicula.size());
+		System.out.println("Clientes que NO han vista la pelicula: " + colaCine.size());
+		System.out.println("TIEMPO_MIN_VENTA: " + Configuracion.TIEMPO_MIN_VENTA + "ms");
+		System.out.println("TIEMPO_MAX_VENTA: " + Configuracion.TIEMPO_MAX_VENTA + "ms");
 	}
 
 }
