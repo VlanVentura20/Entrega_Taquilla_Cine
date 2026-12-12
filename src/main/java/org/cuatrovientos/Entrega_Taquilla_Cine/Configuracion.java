@@ -15,9 +15,9 @@ public class Configuracion {
     public static final int NUM_COLAS = 1;
     public static final int MAX_PERSONAS_POR_COLA = -1;
 
-    public static final int TASA_CREACION_COMPRADORES_MIN = 10;
-    public static final int TASA_CREACION_COMPRADORES_MAX = 15;
-    public static final int TASA_CREACION_COMPRADORES_TIEMPO = 60000 / VELOCIDAD;
+    public static final int TASA_CREACION_CLIENTES_MIN = 10;
+    public static final int TASA_CREACION_CLIENTES_MAX = 15;
+    public static final int TASA_CREACION_CLIENTES_TIEMPO = 60000 / VELOCIDAD;
 	
 	
 }
