@@ -54,7 +54,7 @@ public class ColaCine implements Runnable {
 
 	@Override
 	public void run() {
-		while (cerrarCola) {
+		while (!cerrarCola) {
 			generarClientes();
 		}
 	}
