@@ -6,8 +6,6 @@ import java.util.Map;
 import java.util.concurrent.Semaphore;
 
 public class Cine {
-
-	public static ColaCine colaCine = new ColaCine();
 	
 	public static Map<Taquilla, Thread> misTaquillas = new HashMap<>();
 	public static ArrayList<Cliente> clientesViendoPelicula = new ArrayList<Cliente>();
@@ -15,10 +13,12 @@ public class Cine {
 	public static Semaphore semaforoColaCine = new Semaphore(1);
 	public static Semaphore semaforoClienteViendoPelicula = new Semaphore(1);
 	
+	public static ColaCine colaCine = new ColaCine(semaforoColaCine);
+	
 	public static void abrirTaquillas() {
 		
 		for (int i = 0; i < Configuracion.NUM_TAQUILLAS; i++) {
-			Taquilla taquilla = new Taquilla(colaCine);
+			Taquilla taquilla = new Taquilla(colaCine, semaforoClienteViendoPelicula);
 			Thread hilo = new Thread(taquilla);
 			misTaquillas.put(taquilla, hilo);
 			hilo.start();

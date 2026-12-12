@@ -7,12 +7,14 @@ import java.util.concurrent.Semaphore;
 public class ColaCine implements Runnable {
 
 	private ArrayList<Cliente> colaClientes;
+	private Semaphore semaforoColaCine;
 	
 	private boolean cerrarCola;
 		
-	public ColaCine() {
+	public ColaCine(Semaphore semaforoColaCine) {
 		colaClientes = new ArrayList<Cliente>();
 		cerrarCola = false;
+		this.semaforoColaCine = semaforoColaCine;
 	}
 	
 	private void generarClientes() {
@@ -37,8 +39,16 @@ public class ColaCine implements Runnable {
 	}
 	
 	public Cliente venderEntrada() {
-		Cliente miCliente = colaClientes.get(0);
-		colaClientes.remove(miCliente);
+		Cliente miCliente = null;
+		try {
+			semaforoColaCine.acquire();
+			miCliente = colaClientes.get(0);
+			colaClientes.remove(miCliente);
+			semaforoColaCine.release();
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		
 		return miCliente;
 	}
 
