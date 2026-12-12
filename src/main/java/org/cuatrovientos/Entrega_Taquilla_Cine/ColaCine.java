@@ -26,14 +26,20 @@ public class ColaCine implements Runnable {
 					colaClientes.add(new Cliente());
 				}
 		           
-		       } catch (InterruptedException e) {
+		    } catch (InterruptedException e) {
 		           Thread.currentThread().interrupt();
-		       }
+		    }
 		}
 	}
 	
 	public void cerrarCola() {
 		cerrarCola = true;
+	}
+	
+	public Cliente venderEntrada() {
+		Cliente miCliente = colaClientes.get(0);
+		colaClientes.remove(miCliente);
+		return miCliente;
 	}
 
 	@Override
