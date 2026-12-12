@@ -24,10 +24,15 @@ public class ColaCine implements Runnable {
 		for (int i = 0; i < numClientes; i++) {
 			try {
 		           Thread.sleep(tiempoPorCliente);
-		           if (!cerrarCola) {
-					colaClientes.add(new Cliente());
-				}
-		           
+		           if (Configuracion.MAX_PERSONAS_POR_COLA == -1) {
+		        	   if (!cerrarCola) {
+							colaClientes.add(new Cliente());
+						}
+					} else if (colaClientes.size() < Configuracion.MAX_PERSONAS_POR_COLA) {
+						if (!cerrarCola) {
+							colaClientes.add(new Cliente());
+						}
+					}
 		    } catch (InterruptedException e) {
 		           Thread.currentThread().interrupt();
 		    }
