@@ -5,10 +5,10 @@ public class Configuracion {
 	private static final int VELOCIDAD = 1;
 	
 	public static final int NUM_TAQUILLAS = 2;
-	public static final int TIEMPO_APERTURA_PREVIO = (30 * 60) / VELOCIDAD;
+	public static final long TIEMPO_APERTURA_PREVIO = (30 * 60000) / VELOCIDAD;
 
-    public static final int TIEMPO_MIN_VENTA = 20000 / VELOCIDAD;
-    public static final int TIEMPO_MAX_VENTA = 30000 / VELOCIDAD;
+    public static final long TIEMPO_MIN_VENTA = 20000 / VELOCIDAD;
+    public static final long TIEMPO_MAX_VENTA = 30000 / VELOCIDAD;
 
     public static final int NUM_ASIENTOS = 200;
 
@@ -17,7 +17,7 @@ public class Configuracion {
 
     public static final int TASA_CREACION_CLIENTES_MIN = 10;
     public static final int TASA_CREACION_CLIENTES_MAX = 15;
-    public static final int TASA_CREACION_CLIENTES_TIEMPO = 60000 / VELOCIDAD;
+    public static final long TASA_CREACION_CLIENTES_TIEMPO = 60000 / VELOCIDAD;
 	
 	
 }
