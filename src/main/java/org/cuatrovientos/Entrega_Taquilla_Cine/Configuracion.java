@@ -13,6 +13,8 @@ public class Configuracion {
     public static final int NUM_ASIENTOS = 200;
 
     public static final int NUM_COLAS = 4;
+    
+    //Poner a -1 para colas de tamaño infinito
     public static final int MAX_PERSONAS_POR_COLA = 10;
 
     public static final int TASA_CREACION_CLIENTES_MIN = 10;
