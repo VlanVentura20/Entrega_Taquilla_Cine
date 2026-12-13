@@ -14,11 +14,12 @@ public class Cine {
 	public static Semaphore semaforoClienteViendoPelicula = new Semaphore(1);
 	
 	public static ColaCine colaCine = new ColaCine(semaforoColaCine);
+	public static GeneradorClientes generadorClientes = new GeneradorClientes(colaCine);
 	
 	public static void abrirTaquillas() {
 		
-		Thread hiloCola = new Thread(colaCine);
-		hiloCola.start();
+		Thread hiloGenerador = new Thread(generadorClientes);
+		hiloGenerador.start();
 		
 		for (int i = 0; i < Configuracion.NUM_TAQUILLAS; i++) {
 			Taquilla taquilla = new Taquilla(colaCine, semaforoClienteViendoPelicula);
@@ -54,7 +55,7 @@ public class Cine {
 			    taquilla.cerrarTaquilla();
 			}
 		}
-		colaCine.cerrarCola();
+		generadorClientes.terminarGenerador();
 		
 		System.out.println("Clientes que SI han vista la pelicula: " + clientesViendoPelicula.size());
 		System.out.println("Clientes que NO han vista la pelicula: " + colaCine.size());
