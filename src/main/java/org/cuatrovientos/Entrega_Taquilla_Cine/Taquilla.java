@@ -31,7 +31,11 @@ public class Taquilla implements Runnable {
 		if (miCliente != null) {
 			try {
 				semaforoClienteViendoPelicula.acquire();
-				Cine.clientesViendoPelicula.add(miCliente);
+				if (Cine.clientesViendoPelicula.size() < Configuracion.NUM_ASIENTOS) {
+				    Cine.clientesViendoPelicula.add(miCliente);
+				} else {
+				    cerrarTaquilla();
+				}
 				semaforoClienteViendoPelicula.release();
 			} catch (InterruptedException e) {
 				e.printStackTrace();
