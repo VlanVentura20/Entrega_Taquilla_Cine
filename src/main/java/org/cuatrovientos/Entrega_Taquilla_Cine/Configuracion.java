@@ -2,7 +2,7 @@ package org.cuatrovientos.Entrega_Taquilla_Cine;
 
 public class Configuracion {
 
-	private static final int VELOCIDAD = 1000;
+	private static final int VELOCIDAD = 1;
 	
 	public static final int NUM_TAQUILLAS = 2;
 	public static final long TIEMPO_APERTURA_PREVIO = (30 * 60000) / VELOCIDAD;
