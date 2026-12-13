@@ -16,9 +16,9 @@ public class ColaCine {
 	
 	public void clienteNuevo(Cliente miCliente) {
 		if (Configuracion.MAX_PERSONAS_POR_COLA == -1) {
-			colaClientes.add(new Cliente());
+			colaClientes.add(miCliente);
 			} else if (colaClientes.size() < Configuracion.MAX_PERSONAS_POR_COLA) {
-			colaClientes.add(new Cliente());
+			colaClientes.add(miCliente);
 			}
 	}
 	

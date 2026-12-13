@@ -1,16 +1,17 @@
 package org.cuatrovientos.Entrega_Taquilla_Cine;
 
+import java.util.ArrayList;
 import java.util.Random;
 import java.util.concurrent.Semaphore;
 
 public class Taquilla implements Runnable {
 
-	private ColaCine colaCine;
+	private ArrayList<ColaCine> colasCine;
 	private Semaphore semaforoClienteViendoPelicula;
 	private boolean cerrarTaquilla;
 	
-	public Taquilla(ColaCine colaCine, Semaphore semaforoClienteViendoPelicula) {
-		this.colaCine = colaCine;
+	public Taquilla(ArrayList<ColaCine> colasCine, Semaphore semaforoClienteViendoPelicula) {
+		this.colasCine = colasCine;
 		this.semaforoClienteViendoPelicula = semaforoClienteViendoPelicula;
 		cerrarTaquilla = false;
 	}
@@ -26,7 +27,7 @@ public class Taquilla implements Runnable {
 		if (cerrarTaquilla) {
 			return;
 		}
-		Cliente miCliente =	colaCine.venderEntrada();
+		Cliente miCliente =	colasCine.get(random.nextInt(colasCine.size())).venderEntrada();
 		if (miCliente != null) {
 			try {
 				semaforoClienteViendoPelicula.acquire();

@@ -5,12 +5,12 @@ import java.util.Random;
 
 public class GeneradorClientes implements Runnable {
 
-	private ColaCine colaCine;
+	private ArrayList<ColaCine> colasCine;
 	
 	private boolean terminarGenerador;
 	
-	public GeneradorClientes(ColaCine colaCine) {
-		this.colaCine = colaCine;
+	public GeneradorClientes(ArrayList<ColaCine> colasCine) {
+		this.colasCine = colasCine;
 		terminarGenerador = false;
 	}
 
@@ -21,7 +21,7 @@ public class GeneradorClientes implements Runnable {
 		for (int i = 0; i < numClientes; i++) {
 			try {
 				if (!terminarGenerador) {
-					colaCine.clienteNuevo(new Cliente());
+					colasCine.get(random.nextInt(colasCine.size())).clienteNuevo(new Cliente());
 				}
 		        Thread.sleep(tiempoPorCliente);
 		    } catch (InterruptedException e) {

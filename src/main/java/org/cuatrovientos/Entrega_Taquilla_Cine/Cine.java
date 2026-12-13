@@ -13,16 +13,22 @@ public class Cine {
 	public static Semaphore semaforoColaCine = new Semaphore(1);
 	public static Semaphore semaforoClienteViendoPelicula = new Semaphore(1);
 	
-	public static ColaCine colaCine = new ColaCine(semaforoColaCine);
-	public static GeneradorClientes generadorClientes = new GeneradorClientes(colaCine);
+	public static ArrayList<ColaCine> colasCine = new ArrayList<ColaCine>();
+	public static GeneradorClientes generadorClientes;
 	
 	public static void abrirTaquillas() {
 		
+		for (int i = 0; i < Configuracion.NUM_COLAS; i++) {
+			ColaCine colaCine = new ColaCine(semaforoColaCine);
+			colasCine.add(colaCine);
+		}
+		
+		generadorClientes = new GeneradorClientes(colasCine);
 		Thread hiloGenerador = new Thread(generadorClientes);
 		hiloGenerador.start();
 		
 		for (int i = 0; i < Configuracion.NUM_TAQUILLAS; i++) {
-			Taquilla taquilla = new Taquilla(colaCine, semaforoClienteViendoPelicula);
+			Taquilla taquilla = new Taquilla(colasCine, semaforoClienteViendoPelicula);
 			Thread hilo = new Thread(taquilla);
 			misTaquillas.put(taquilla, hilo);
 			hilo.start();
@@ -58,7 +64,11 @@ public class Cine {
 		generadorClientes.terminarGenerador();
 		
 		System.out.println("Clientes que SI han vista la pelicula: " + clientesViendoPelicula.size());
-		System.out.println("Clientes que NO han vista la pelicula: " + colaCine.size());
+		int clientesSinVerPelicula = 0;
+		for (int i = 0; i < Configuracion.NUM_COLAS; i++) {
+			clientesSinVerPelicula = clientesSinVerPelicula + colasCine.get(i).size();
+		}
+		System.out.println("Clientes que NO han vista la pelicula: " + clientesSinVerPelicula);
 		System.out.println("TIEMPO_MIN_VENTA: " + Configuracion.TIEMPO_MIN_VENTA + "ms");
 		System.out.println("TIEMPO_MAX_VENTA: " + Configuracion.TIEMPO_MAX_VENTA + "ms");
 	}
