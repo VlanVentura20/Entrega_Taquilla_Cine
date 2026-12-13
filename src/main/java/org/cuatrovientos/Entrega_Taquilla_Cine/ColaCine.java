@@ -23,20 +23,23 @@ public class ColaCine {
 	}
 	
 	public Cliente venderEntrada() {
-		Cliente miCliente = null;
-		if (colaClientes.isEmpty()) {
-			return null;
-		}
-		try {
-			semaforoColaCine.acquire();
-			miCliente = colaClientes.get(0);
-			colaClientes.remove(miCliente);
-			semaforoColaCine.release();
-		} catch (InterruptedException e) {
-			e.printStackTrace();
-		}
-		
-		return miCliente;
+	    Cliente miCliente = null;
+
+	    try {
+	        semaforoColaCine.acquire();
+
+	        if (!colaClientes.isEmpty()) {
+	            miCliente = colaClientes.get(0);
+	            colaClientes.remove(miCliente);
+	        }
+
+	        semaforoColaCine.release();
+
+	    } catch (InterruptedException e) {
+	        Thread.currentThread().interrupt();
+	    }
+
+	    return miCliente;
 	}
 	
 	public int size() {
