@@ -1,7 +1,6 @@
 package org.cuatrovientos.Entrega_Taquilla_Cine;
 
 import java.util.ArrayList;
-import java.util.Random;
 import java.util.concurrent.Semaphore;
 
 public class ColaCine {
